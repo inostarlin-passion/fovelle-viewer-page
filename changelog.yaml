@@ -1,4 +1,13 @@
 releases:
+  - version: "1.4.3"
+    date: "2026-11-22"
+    changes:
+      - "Live thumbnail updates. The thumbnail strip refreshes automatically when images are added, removed, edited, or replaced in the current local folder."
+      - "Smoother thumbnail scrolling. Browsing wraps seamlessly from the last image to the first when looping is enabled, without showing duplicate thumbnails in small folders."
+      - "More responsive thumbnail browsing. Slow previews are less likely to delay other thumbnails, and clicks respond more reliably while previews load."
+      - "Previews for more large images. See thumbnails for larger WebP images and supported 16-bit TIFFs. Very large RAW files can show an embedded preview when one is available, with the correct orientation."
+      - "Clearer preview messages. The strip shows whether a preview is loading, unavailable, over the preview limit, or failed. You can still click a placeholder to open the image."
+      - "Smoother panning in zoomed-in EPS and SVG files. Fixed an issue that could show a low-resolution preview through transparent areas while dragging."
   - version: "1.4.2"
     date: "2026-11-14"
     changes:
