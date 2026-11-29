@@ -10,20 +10,33 @@
     var dialog = document.querySelector("#image-dialog");
     if (!dialog || typeof dialog.showModal !== "function") return;
 
-    var image = new Image();
+    var pendingImage;
     var trigger;
-    dialog.prepend(image);
 
     document.querySelectorAll("[data-screenshot]").forEach(function (link) {
       link.setAttribute("aria-haspopup", "dialog");
-      link.addEventListener("click", function (event) {
+      link.addEventListener("click", async function (event) {
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
         event.preventDefault();
-        trigger = link;
-        dialog.setAttribute("aria-label", link.dataset.screenshot);
+        var image = new Image();
+        pendingImage = image;
+        dialog.setAttribute("aria-busy", "true");
         image.alt = link.querySelector("img").alt;
         image.src = link.href;
+        try {
+          await image.decode();
+        } catch {
+          if (pendingImage === image) window.location.assign(link.href);
+          return;
+        }
+        if (pendingImage !== image) return;
+
+        pendingImage = null;
+        dialog.removeAttribute("aria-busy");
+        trigger = link;
+        dialog.setAttribute("aria-label", link.dataset.screenshot);
+        dialog.replaceChildren(image);
         dialog.showModal();
       });
     });
@@ -33,7 +46,8 @@
     });
 
     dialog.addEventListener("close", function () {
-      image.removeAttribute("src");
+      if (dialog.open) return;
+      dialog.replaceChildren();
       trigger.focus({ preventScroll: true });
     });
   }
@@ -45,7 +59,9 @@
     var dark = carousel.querySelector("#appearance-dark");
     var light = carousel.querySelector("#appearance-light");
     var stage = carousel.querySelector(".hero-stage");
-    var lightImage = stage.querySelector(".appearance-view--light img");
+    var darkView = stage.querySelector(".appearance-view--dark");
+    var lightView = stage.querySelector(".appearance-view--light");
+    var lightImage = lightView.querySelector("img");
     var toggle = carousel.querySelector("[data-appearance-toggle]");
     var preview = document.querySelector("#image-dialog");
     var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -54,7 +70,7 @@
     var timer;
 
     function canRotate() {
-      return playing && !document.hidden && !hovered && !preview.open &&
+      return playing && !document.hidden && !hovered && !preview.open && !preview.hasAttribute("aria-busy") &&
         !carousel.querySelector(":focus-visible:not([data-appearance-toggle])");
     }
 
@@ -67,8 +83,14 @@
       if (!canRotate()) return;
       if (lightImage.naturalWidth || light.checked) {
         (dark.checked ? light : dark).checked = true;
+        updateViews();
       }
       schedule();
+    }
+
+    function updateViews() {
+      darkView.inert = !dark.checked;
+      lightView.inert = !light.checked;
     }
 
     function setPlaying(nextPlaying) {
@@ -96,12 +118,16 @@
     carousel.addEventListener("focusout", function () {
       window.requestAnimationFrame(schedule);
     });
-    carousel.addEventListener("change", schedule);
+    carousel.addEventListener("change", function () {
+      updateViews();
+      schedule();
+    });
     preview.addEventListener("close", schedule);
     document.addEventListener("visibilitychange", schedule);
     motion.addEventListener("change", function (event) {
       if (event.matches) setPlaying(false);
     });
+    updateViews();
     setPlaying(playing);
   }
 
