@@ -1,4 +1,13 @@
 releases:
+  - version: "1.5.1"
+    date: "2026-11-29"
+    changes:
+      - "Convert more image formats, including Sony ARW, APNG, and EPS. HDR sources can be exported as SDR images."
+      - "Preserve frame timing and loop counts when converting GIF animations to WebP. Still-image exports use the first frame."
+      - "Get more accurate export size estimates for the selected format, dimensions, and quality. Larger estimates run in the background."
+      - "Compare more image types side by side, including RAW and animated images. Animated reference images pause during comparison, and animated candidates appear as stills."
+      - "See evenly aligned comparison titles and keep keyboard and double-click divider controls after swapping sides. Removing the comparison image returns image commands to the reference."
+      - "Review conversion results in a compact dialog with a scrollable details list for larger batches."
   - version: "1.5.0"
     date: "2026-11-29"
     changes:
