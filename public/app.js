@@ -1,131 +1,31 @@
 (function () {
   "use strict";
 
-  initCarousel();
   initDownload();
   initChangelog();
-
-  function initCarousel() {
-    var carousel = document.querySelector("[data-carousel]");
-    if (!carousel) return;
-
-    var viewport = carousel.querySelector(".carousel-viewport");
-    var slides = Array.prototype.slice.call(carousel.querySelectorAll("[data-slide]"));
-    var dots = Array.prototype.slice.call(carousel.querySelectorAll("[data-carousel-dot]"));
-    var status = carousel.querySelector("[data-carousel-status]");
-    var previous = carousel.querySelector("[data-carousel-prev]");
-    var next = carousel.querySelector("[data-carousel-next]");
-    var index = 0;
-    var timer = null;
-    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    function setSlide(nextIndex) {
-      index = (nextIndex + slides.length) % slides.length;
-      slides.forEach(function (slide, slideIndex) {
-        var active = slideIndex === index;
-        slide.classList.toggle("is-active", active);
-        slide.setAttribute("aria-hidden", String(!active));
-      });
-      dots.forEach(function (dot, dotIndex) {
-        var active = dotIndex === index;
-        dot.classList.toggle("is-active", active);
-        dot.setAttribute("aria-selected", String(active));
-      });
-      if (status) status.textContent = String(index + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
-    }
-
-    function stopTimer() {
-      if (timer) window.clearInterval(timer);
-      timer = null;
-    }
-
-    function startTimer() {
-      stopTimer();
-      if (!reduceMotion) {
-        timer = window.setInterval(function () {
-          setSlide(index + 1);
-        }, 6500);
-      }
-    }
-
-    previous.addEventListener("click", function () {
-      setSlide(index - 1);
-      startTimer();
-    });
-
-    next.addEventListener("click", function () {
-      setSlide(index + 1);
-      startTimer();
-    });
-
-    dots.forEach(function (dot) {
-      dot.addEventListener("click", function () {
-        setSlide(Number(dot.getAttribute("data-carousel-dot")));
-        startTimer();
-      });
-    });
-
-    viewport.addEventListener("keydown", function (event) {
-      if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        setSlide(index - 1);
-        startTimer();
-      }
-      if (event.key === "ArrowRight") {
-        event.preventDefault();
-        setSlide(index + 1);
-        startTimer();
-      }
-    });
-
-    viewport.addEventListener("mouseenter", stopTimer);
-    viewport.addEventListener("mouseleave", startTimer);
-    viewport.addEventListener("focusin", stopTimer);
-    viewport.addEventListener("focusout", startTimer);
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) stopTimer();
-      else startTimer();
-    });
-
-    setSlide(0);
-    startTimer();
-  }
 
   function initDownload() {
     var button = document.querySelector("#download-button");
     if (!button) return;
+
+    var version = button.querySelector("[data-download-version]");
     var status = document.querySelector("[data-download-status]");
 
     loadText("download_link.yaml")
       .then(function (source) {
         var config = parseKeyValueYaml(source);
-        var url = config.download_url;
-        if (!isSafeDownloadUrl(url)) throw new Error("Invalid download URL");
+        if (!isSafeDownloadUrl(config.download_url)) throw new Error("Invalid download URL");
 
-        button.href = url;
-        button.removeAttribute("aria-disabled");
-        button.removeAttribute("aria-busy");
-        button.classList.remove("is-loading", "is-disabled");
-        var version = document.querySelector("[data-download-version]");
-        if (version && config.version) version.textContent = "v" + config.version;
-        if (status) status.hidden = true;
+        button.href = config.download_url;
+        if (config.version) {
+          version.textContent = "v" + config.version;
+          version.hidden = false;
+        }
       })
       .catch(function () {
-        button.setAttribute("aria-disabled", "true");
-        button.removeAttribute("aria-busy");
-        button.classList.remove("is-loading");
-        button.classList.add("is-disabled");
-        var label = button.querySelector(".button-label");
-        if (label) label.textContent = "Download unavailable";
-        if (status) {
-          status.textContent = "The download link could not be loaded";
-          status.hidden = false;
-        }
+        status.textContent = "The download button opens GitHub Releases.";
+        status.hidden = false;
       });
-
-    button.addEventListener("click", function (event) {
-      if (button.getAttribute("aria-disabled") === "true") event.preventDefault();
-    });
   }
 
   function initChangelog() {
@@ -134,18 +34,49 @@
 
     var loading = document.querySelector("[data-release-loading]");
     var error = document.querySelector("[data-release-error]");
+    var jump = document.querySelector("[data-release-jump]");
+    var select = jump.querySelector("select");
+    loading.hidden = false;
 
     loadText("changelog.yaml")
       .then(function (source) {
-        var data = parseChangelogYaml(source);
-        list.innerHTML = data.releases.map(renderRelease).join("");
+        var releases = parseChangelogYaml(source);
+        if (!releases.length) throw new Error("No releases found");
+
+        list.innerHTML = releases.map(renderRelease).join("");
+        releases.forEach(function (release) {
+          var version = "v" + release.version;
+          select.add(new Option(version, version));
+        });
+
+        loading.hidden = true;
         list.hidden = false;
-        if (loading) loading.hidden = true;
+        jump.hidden = false;
+
+        restoreReleaseLink();
+        window.addEventListener("hashchange", restoreReleaseLink);
+        select.addEventListener("change", function () {
+          if (!select.value) return;
+          var entry = document.getElementById(select.value);
+          window.location.hash = entry.id;
+          entry.focus({ preventScroll: true });
+          entry.scrollIntoView();
+        });
       })
       .catch(function () {
-        if (loading) loading.hidden = true;
-        if (error) error.hidden = false;
+        loading.hidden = true;
+        error.hidden = false;
       });
+
+    function restoreReleaseLink() {
+      var entry = document.getElementById(window.location.hash.slice(1));
+      if (entry && list.contains(entry)) {
+        select.value = entry.id;
+        entry.scrollIntoView();
+      } else {
+        select.value = "";
+      }
+    }
   }
 
   function loadText(path) {
@@ -198,7 +129,7 @@
       if (readingChanges && changeMatch) current.changes.push(parseYamlScalar(changeMatch[1]));
     });
 
-    return { releases: releases };
+    return releases;
   }
 
   function parseYamlScalar(raw) {
@@ -214,22 +145,25 @@
     return value;
   }
 
-  function renderRelease(release) {
-    var version = escapeHtml(release.version || "");
+  function renderRelease(release, index) {
+    var version = "v" + escapeHtml(release.version);
     var date = escapeHtml(formatDate(release.date));
-    var changes = release.changes || [];
-    var isInitial = changes.length === 0;
-    var changeMarkup = changes.length
-      ? "<ul class=\"release-change-list\">" + changes.map(function (change) {
+    var latest = index === 0;
+    var changeMarkup = release.changes.length
+      ? '<ul class="release-change-list">' + release.changes.map(function (change) {
           return "<li>" + escapeHtml(change) + "</li>";
         }).join("") + "</ul>"
-      : "<p class=\"release-initial-note\">The first public release of Fovelle.</p>";
+      : '<p class="release-initial-note">The first public release of Fovelle.</p>';
 
     return (
-      "<article class=\"release-entry" + (isInitial ? " release-entry--initial" : "") + "\">" +
-        "<div class=\"release-meta\"><span class=\"release-version\">v" + version + "</span><time class=\"release-date\" datetime=\"" + escapeHtml(release.date) + "\">" + date + "</time></div>" +
-        "<div class=\"release-content\"><h2>Release notes</h2>" + changeMarkup + "</div>" +
-      "</article>"
+      '<article class="release-entry' + (latest ? ' release-entry--latest' : '') + '" id="' + version + '" tabindex="-1" aria-labelledby="title-' + version + '">' +
+        '<div class="release-meta">' +
+          (latest ? '<p class="release-badge">Latest release</p>' : '') +
+          '<h3 class="release-version" id="title-' + version + '"><a href="#' + version + '">' + version + '</a></h3>' +
+          '<time class="release-date" datetime="' + escapeHtml(release.date) + '">' + date + '</time>' +
+        '</div>' +
+        '<div>' + changeMarkup + '</div>' +
+      '</article>'
     );
   }
 
