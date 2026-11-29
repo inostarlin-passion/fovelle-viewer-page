@@ -1,4 +1,15 @@
 releases:
+  - version: "1.5.0"
+    date: "2026-11-29"
+    changes:
+      - "Compare images side by side. Choose or drop a second still image, including HDR images, and resize the panes with a draggable divider. Sync zoom and pan independently, swap sides, fit both images, or view both at 100%. Replacing the second image preserves the reference image’s zoom and position."
+      - "Convert one image or a batch. Use File → Convert Format… or File → Batch Convert… to export JPEG, PNG, WebP, GIF, BMP, or TIFF. Resize by percentage or exact dimensions, lock the aspect ratio, adjust JPEG or WebP quality where available, and preview output dimensions and estimated file sizes."
+      - "Manage batch exports. Drag in files, add a shared filename suffix, and choose where to save. Name conflicts receive numbered suffixes to protect existing files. Track progress, cancel or retry remaining items, and open saved images from the results."
+      - "Redesigned Settings. General and Mouse & Trackpad settings are grouped, and shortcuts are searchable by action name or key combination. The Default Image Viewer switch lets you make Fovelle the default for supported formats through macOS. Settings adapt to the available screen height."
+      - "Expanded File Info. Inspect image dimensions, bit depth, orientation, camera and exposure data, and available color details such as ICC profiles, HDR gain maps, and the active output color space."
+      - "Refreshed About and translations. About now includes a Check for Updates button. Updated Japanese, Spanish, Simplified Chinese, and Traditional Chinese translations cover the new tools and dialogs."
+      - "Smoother HDR navigation. The previous image stays visible until the next frame is ready, and HDR brightness transitions advance more smoothly."
+      - "More reliable file handling. Opening images and browsing folders stay responsive during file checks. Fovelle detects files replaced at the same path, protects against renaming a replacement file, and handles image URLs that redirect or serve a different format more reliably."
   - version: "1.4.3"
     date: "2026-11-22"
     changes:
