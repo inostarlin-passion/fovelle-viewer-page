@@ -1,8 +1,109 @@
 (function () {
   "use strict";
 
+  initImagePreview();
+  initAppearanceCarousel();
   initDownload();
   initChangelog();
+
+  function initImagePreview() {
+    var dialog = document.querySelector("#image-dialog");
+    if (!dialog || typeof dialog.showModal !== "function") return;
+
+    var image = new Image();
+    var trigger;
+    dialog.prepend(image);
+
+    document.querySelectorAll("[data-screenshot]").forEach(function (link) {
+      link.setAttribute("aria-haspopup", "dialog");
+      link.addEventListener("click", function (event) {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        event.preventDefault();
+        trigger = link;
+        dialog.setAttribute("aria-label", link.dataset.screenshot);
+        image.alt = link.querySelector("img").alt;
+        image.src = link.href;
+        dialog.showModal();
+      });
+    });
+
+    dialog.addEventListener("click", function () {
+      dialog.close();
+    });
+
+    dialog.addEventListener("close", function () {
+      image.removeAttribute("src");
+      trigger.focus({ preventScroll: true });
+    });
+  }
+
+  function initAppearanceCarousel() {
+    var carousel = document.querySelector("[data-appearance-carousel]");
+    if (!carousel) return;
+
+    var dark = carousel.querySelector("#appearance-dark");
+    var light = carousel.querySelector("#appearance-light");
+    var stage = carousel.querySelector(".hero-stage");
+    var lightImage = stage.querySelector(".appearance-view--light img");
+    var toggle = carousel.querySelector("[data-appearance-toggle]");
+    var preview = document.querySelector("#image-dialog");
+    var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var playing = !motion.matches;
+    var hovered = false;
+    var timer;
+
+    function canRotate() {
+      return playing && !document.hidden && !hovered && !preview.open &&
+        !carousel.querySelector(":focus-visible:not([data-appearance-toggle])");
+    }
+
+    function schedule() {
+      window.clearTimeout(timer);
+      if (canRotate()) timer = window.setTimeout(advance, 5000);
+    }
+
+    function advance() {
+      if (!canRotate()) return;
+      if (lightImage.naturalWidth || light.checked) {
+        (dark.checked ? light : dark).checked = true;
+      }
+      schedule();
+    }
+
+    function setPlaying(nextPlaying) {
+      playing = nextPlaying;
+      var label = playing ? "Pause appearance slideshow" : "Play appearance slideshow";
+      toggle.setAttribute("aria-label", label);
+      toggle.title = label;
+      toggle.toggleAttribute("data-playing", playing);
+      schedule();
+    }
+
+    function updateHover(event) {
+      if (event.pointerType !== "mouse") return;
+      hovered = event.type === "pointerenter";
+      schedule();
+    }
+
+    toggle.hidden = false;
+    toggle.addEventListener("click", function () {
+      setPlaying(!playing);
+    });
+    stage.addEventListener("pointerenter", updateHover);
+    stage.addEventListener("pointerleave", updateHover);
+    carousel.addEventListener("focusin", schedule);
+    carousel.addEventListener("focusout", function () {
+      window.requestAnimationFrame(schedule);
+    });
+    carousel.addEventListener("change", schedule);
+    preview.addEventListener("close", schedule);
+    document.addEventListener("visibilitychange", schedule);
+    motion.addEventListener("change", function (event) {
+      if (event.matches) setPlaying(false);
+    });
+    setPlaying(playing);
+  }
 
   function initDownload() {
     var button = document.querySelector("#download-button");
@@ -159,7 +260,7 @@
       '<article class="release-entry' + (latest ? ' release-entry--latest' : '') + '" id="' + version + '" tabindex="-1" aria-labelledby="title-' + version + '">' +
         '<div class="release-meta">' +
           (latest ? '<p class="release-badge">Latest release</p>' : '') +
-          '<h3 class="release-version" id="title-' + version + '"><a href="#' + version + '">' + version + '</a></h3>' +
+          '<h2 class="release-version" id="title-' + version + '"><a href="#' + version + '">' + version + '</a></h2>' +
           '<time class="release-date" datetime="' + escapeHtml(release.date) + '">' + date + '</time>' +
         '</div>' +
         '<div>' + changeMarkup + '</div>' +

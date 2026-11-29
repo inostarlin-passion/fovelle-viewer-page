@@ -32,7 +32,7 @@
       <section class="hero container" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Image viewer for macOS</p>
-          <h1 id="hero-title">A quiet place<br class="hero-break" /> for <em>your images.</em></h1>
+          <h1 id="hero-title">A quiet place <span>for <em>your images.</em></span></h1>
           <p class="hero-description">
             Browse, compare, and convert images in a fast, lightweight viewer built for macOS.
           </p>
@@ -45,35 +45,44 @@
           <p class="system-note" data-download-status role="status" hidden></p>
         </div>
 
-        <fieldset class="hero-demo">
+        <fieldset class="hero-demo" data-appearance-carousel>
           <legend class="visually-hidden">Viewer appearance</legend>
           <input class="visually-hidden" type="radio" name="appearance" id="appearance-dark" checked />
           <input class="visually-hidden" type="radio" name="appearance" id="appearance-light" />
           <div class="hero-stage">
             <figure class="appearance-view appearance-view--dark">
-              <img
-                src="assets/fovelle/dark_appearance.webp"
-                srcset="assets/fovelle/dark_appearance-960.webp 960w, assets/fovelle/dark_appearance.webp 1840w"
-                sizes="(max-width: 760px) calc(100vw - 68px), (max-width: 1240px) 56vw, 650px"
-                width="1840" height="1048" fetchpriority="high"
-                alt="Van Gogh’s The Starry Night displayed in Fovelle’s dark appearance"
-              />
+              <a class="screenshot-link" href="assets/fovelle/dark_appearance.webp" data-screenshot="Dark appearance" aria-label="Enlarge the dark appearance screenshot">
+                <img
+                  src="assets/fovelle/dark_appearance.webp"
+                  srcset="assets/fovelle/dark_appearance-960.webp 960w, assets/fovelle/dark_appearance.webp 1840w"
+                  sizes="(max-width: 500px) calc(100vw - 68px), (max-width: 880px) 86vw, (max-width: 1300px) 46vw, 600px"
+                  width="1840" height="1048" fetchpriority="high"
+                  alt="Van Gogh’s The Starry Night displayed in Fovelle’s dark appearance"
+                />
+              </a>
             </figure>
             <figure class="appearance-view appearance-view--light">
-              <img
-                src="assets/fovelle/light_appearance.webp"
-                srcset="assets/fovelle/light_appearance-960.webp 960w, assets/fovelle/light_appearance.webp 1840w"
-                sizes="(max-width: 760px) calc(100vw - 68px), (max-width: 1240px) 56vw, 650px"
-                width="1840" height="1048" loading="lazy" decoding="async"
-                alt="A painting of an open doorway looking out to sea displayed in Fovelle’s light appearance"
-              />
+              <a class="screenshot-link" href="assets/fovelle/light_appearance.webp" data-screenshot="Light appearance" aria-label="Enlarge the light appearance screenshot">
+                <img
+                  src="assets/fovelle/light_appearance.webp"
+                  srcset="assets/fovelle/light_appearance-960.webp 960w, assets/fovelle/light_appearance.webp 1840w"
+                  sizes="(max-width: 500px) calc(100vw - 68px), (max-width: 880px) 86vw, (max-width: 1300px) 46vw, 600px"
+                  width="1840" height="1048" decoding="async"
+                  alt="A painting of an open doorway looking out to sea displayed in Fovelle’s light appearance"
+                />
+              </a>
             </figure>
           </div>
           <div class="appearance-bar">
             <span>Viewer appearance</span>
-            <div class="appearance-controls">
-              <label for="appearance-dark">Dark</label>
-              <label for="appearance-light">Light</label>
+            <div class="appearance-actions">
+              <div class="appearance-controls">
+                <label for="appearance-dark">Dark</label>
+                <label for="appearance-light">Light</label>
+              </div>
+              <button class="appearance-toggle" data-appearance-toggle type="button" aria-label="Play appearance slideshow" hidden>
+                <span aria-hidden="true"></span>
+              </button>
             </div>
           </div>
         </fieldset>
@@ -87,7 +96,7 @@
 
         <div class="workflow-grid">
           <article class="workflow-card">
-            <a class="workflow-visual screenshot-link" href="assets/fovelle/comparison.webp" aria-label="Open the side-by-side comparison screenshot">
+            <a class="workflow-visual screenshot-link" href="assets/fovelle/comparison.webp" data-screenshot="Side-by-side comparison" aria-label="Enlarge the side-by-side comparison screenshot">
               <img
                 src="assets/fovelle/comparison-960.webp"
                 srcset="assets/fovelle/comparison-960.webp 960w, assets/fovelle/comparison.webp 1840w"
@@ -103,7 +112,7 @@
           </article>
 
           <article class="workflow-card">
-            <a class="workflow-visual screenshot-link" href="assets/fovelle/thumbnail_strip.webp" aria-label="Open the thumbnail strip screenshot">
+            <a class="workflow-visual screenshot-link" href="assets/fovelle/thumbnail_strip.webp" data-screenshot="Thumbnail strip" aria-label="Enlarge the thumbnail strip screenshot">
               <img
                 src="assets/fovelle/thumbnail_strip-960.webp"
                 srcset="assets/fovelle/thumbnail_strip-960.webp 960w, assets/fovelle/thumbnail_strip.webp 1840w"
@@ -127,7 +136,7 @@
 
         <div class="tools-grid">
           <article class="tool-card">
-            <a class="tool-visual tool-visual--conversion screenshot-link" href="assets/fovelle/format_conversion.webp" aria-label="Open the format conversion screenshot">
+            <a class="tool-visual tool-visual--conversion screenshot-link" href="assets/fovelle/format_conversion.webp" data-screenshot="Format conversion" aria-label="Enlarge the format conversion screenshot">
               <img src="assets/fovelle/format_conversion.webp" width="1020" height="1004" loading="lazy" decoding="async" alt="Format conversion dialog with output format, size, and quality settings" />
             </a>
             <div class="tool-copy">
@@ -137,7 +146,7 @@
           </article>
 
           <article class="tool-card">
-            <a class="tool-visual tool-visual--info screenshot-link" href="assets/fovelle/file_info.webp" aria-label="Open the File Info screenshot">
+            <a class="tool-visual tool-visual--info screenshot-link" href="assets/fovelle/file_info.webp" data-screenshot="File Info" aria-label="Enlarge the File Info screenshot">
               <img src="assets/fovelle/file_info.webp" width="1080" height="1376" loading="lazy" decoding="async" alt="File Info panel showing image, camera, and color management metadata" />
             </a>
             <div class="tool-copy">
@@ -147,7 +156,7 @@
           </article>
 
           <article class="tool-card">
-            <a class="tool-visual tool-visual--settings screenshot-link" href="assets/fovelle/settings.webp" aria-label="Open the Settings screenshot">
+            <a class="tool-visual tool-visual--settings screenshot-link" href="assets/fovelle/settings.webp" data-screenshot="Settings" aria-label="Enlarge the Settings screenshot">
               <img src="assets/fovelle/settings.webp" width="1000" height="1374" loading="lazy" decoding="async" alt="Settings window with controls for appearance, image browsing, and file associations" />
             </a>
             <div class="tool-copy">
@@ -186,5 +195,11 @@
         </nav>
       </div>
     </footer>
+
+    <dialog class="image-dialog" id="image-dialog" aria-label="Screenshot preview">
+      <button class="image-dialog-close" type="button" aria-label="Close image preview" autofocus>
+        <span aria-hidden="true">×</span>
+      </button>
+    </dialog>
   </body>
 </html>
