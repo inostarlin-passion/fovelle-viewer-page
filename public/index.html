@@ -50,28 +50,30 @@
           <input class="visually-hidden" type="radio" name="appearance" id="appearance-dark" checked />
           <input class="visually-hidden" type="radio" name="appearance" id="appearance-light" />
           <div class="hero-stage">
-            <figure class="appearance-view appearance-view--dark">
-              <a class="screenshot-link" href="assets/fovelle/dark_appearance.webp" data-screenshot="Dark appearance" aria-label="Enlarge the dark appearance screenshot">
-                <img
-                  src="assets/fovelle/dark_appearance-1840.webp"
-                  srcset="assets/fovelle/dark_appearance-1840.webp 1840w, assets/fovelle/dark_appearance.webp 3456w"
-                  sizes="(max-width: 500px) calc(100vw - 68px), (max-width: 880px) 86vw, (max-width: 1300px) 46vw, 600px"
-                  width="1840" height="1048" fetchpriority="high"
-                  alt="Van Gogh’s The Starry Night displayed in Fovelle’s dark appearance"
-                />
-              </a>
-            </figure>
-            <figure class="appearance-view appearance-view--light">
-              <a class="screenshot-link" href="assets/fovelle/light_appearance.webp" data-screenshot="Light appearance" aria-label="Enlarge the light appearance screenshot">
-                <img
-                  src="assets/fovelle/light_appearance-1840.webp"
-                  srcset="assets/fovelle/light_appearance-1840.webp 1840w, assets/fovelle/light_appearance.webp 3456w"
-                  sizes="(max-width: 500px) calc(100vw - 68px), (max-width: 880px) 86vw, (max-width: 1300px) 46vw, 600px"
-                  width="1840" height="1048" decoding="async"
-                  alt="A painting of an open doorway looking out to sea displayed in Fovelle’s light appearance"
-                />
-              </a>
-            </figure>
+            <div class="appearance-frame">
+              <figure class="appearance-view appearance-view--dark">
+                <a class="screenshot-link" href="assets/fovelle/dark_appearance.webp" data-full-avif="assets/fovelle/dark_appearance-full.avif" data-full-width="3456" data-screenshot="Dark appearance" aria-label="Enlarge the dark appearance screenshot">
+                  <img
+                    src="assets/fovelle/dark_appearance-1200.webp"
+                    srcset="assets/fovelle/dark_appearance-1200.webp 1200w, assets/fovelle/dark_appearance-1840.webp 1840w, assets/fovelle/dark_appearance.webp 3456w"
+                    sizes="(max-width: 500px) calc(100vw - 68px), (max-width: 880px) 86vw, (max-width: 1300px) 46vw, 600px"
+                    width="1840" height="1048" fetchpriority="high"
+                    alt="Van Gogh’s The Starry Night displayed in Fovelle’s dark appearance"
+                  />
+                </a>
+              </figure>
+              <figure class="appearance-view appearance-view--light">
+                <a class="screenshot-link" href="assets/fovelle/light_appearance.webp" data-full-avif="assets/fovelle/light_appearance-full.avif" data-full-width="3456" data-screenshot="Light appearance" aria-label="Enlarge the light appearance screenshot">
+                  <img
+                    src="assets/fovelle/light_appearance-1200.webp"
+                    srcset="assets/fovelle/light_appearance-1200.webp 1200w, assets/fovelle/light_appearance-1840.webp 1840w, assets/fovelle/light_appearance.webp 3456w"
+                    sizes="(max-width: 500px) calc(100vw - 68px), (max-width: 880px) 86vw, (max-width: 1300px) 46vw, 600px"
+                    width="1840" height="1048" fetchpriority="low" decoding="async"
+                    alt="A painting of an open doorway looking out to sea displayed in Fovelle’s light appearance"
+                  />
+                </a>
+              </figure>
+            </div>
           </div>
           <div class="appearance-bar">
             <span>Viewer appearance</span>
@@ -96,12 +98,12 @@
 
         <div class="workflow-grid">
           <article class="workflow-card">
-            <a class="workflow-visual screenshot-link" href="assets/fovelle/comparison.webp" data-screenshot="Side-by-side comparison" aria-label="Enlarge the side-by-side comparison screenshot">
+            <a class="workflow-visual screenshot-link" href="assets/fovelle/comparison.webp" data-full-avif="assets/fovelle/comparison-full.avif" data-full-width="3456" data-screenshot="Side-by-side comparison" aria-label="Enlarge the side-by-side comparison screenshot">
               <img
-                src="assets/fovelle/comparison-1840.webp"
-                srcset="assets/fovelle/comparison-1840.webp 1840w, assets/fovelle/comparison.webp 3456w"
+                src="assets/fovelle/comparison-1200.webp"
+                srcset="assets/fovelle/comparison-1200.webp 1200w, assets/fovelle/comparison-1840.webp 1840w, assets/fovelle/comparison.webp 3456w"
                 sizes="(max-width: 760px) calc(100vw - 64px), (max-width: 1240px) 44vw, 540px"
-                width="1840" height="1048" loading="lazy" decoding="async"
+                width="1840" height="1048" loading="lazy" fetchpriority="low" decoding="async"
                 alt="Two versions of a cat photograph displayed next to each other with a divider"
               />
             </a>
@@ -112,12 +114,12 @@
           </article>
 
           <article class="workflow-card">
-            <a class="workflow-visual screenshot-link" href="assets/fovelle/thumbnail_strip.webp" data-screenshot="Thumbnail strip" aria-label="Enlarge the thumbnail strip screenshot">
+            <a class="workflow-visual screenshot-link" href="assets/fovelle/thumbnail_strip.webp" data-full-avif="assets/fovelle/thumbnail_strip-full.avif" data-full-width="3456" data-screenshot="Thumbnail strip" aria-label="Enlarge the thumbnail strip screenshot">
               <img
-                src="assets/fovelle/thumbnail_strip-1840.webp"
-                srcset="assets/fovelle/thumbnail_strip-1840.webp 1840w, assets/fovelle/thumbnail_strip.webp 3456w"
+                src="assets/fovelle/thumbnail_strip-1200.webp"
+                srcset="assets/fovelle/thumbnail_strip-1200.webp 1200w, assets/fovelle/thumbnail_strip-1840.webp 1840w, assets/fovelle/thumbnail_strip.webp 3456w"
                 sizes="(max-width: 760px) calc(100vw - 64px), (max-width: 1240px) 44vw, 540px"
-                width="1840" height="1048" loading="lazy" decoding="async"
+                width="1840" height="1048" loading="lazy" fetchpriority="low" decoding="async"
                 alt="A painting open above a row of thumbnails from the current folder"
               />
             </a>
@@ -137,7 +139,7 @@
         <div class="tools-grid">
           <article class="tool-card">
             <a class="tool-visual tool-visual--conversion screenshot-link" href="assets/fovelle/format_conversion.webp" data-screenshot="Format conversion" aria-label="Enlarge the format conversion screenshot">
-              <img src="assets/fovelle/format_conversion.webp" width="1020" height="1004" loading="lazy" decoding="async" alt="Format conversion dialog with output format, size, and quality settings" />
+              <img src="assets/fovelle/format_conversion.webp" width="1020" height="1004" loading="lazy" fetchpriority="low" decoding="async" alt="Format conversion dialog with output format, size, and quality settings" />
             </a>
             <div class="tool-copy">
               <h3>Format conversion</h3>
@@ -147,7 +149,7 @@
 
           <article class="tool-card">
             <a class="tool-visual tool-visual--info screenshot-link" href="assets/fovelle/file_info.webp" data-screenshot="File Info" aria-label="Enlarge the File Info screenshot">
-              <img src="assets/fovelle/file_info.webp" width="1080" height="1376" loading="lazy" decoding="async" alt="File Info panel showing image, camera, and color management metadata" />
+              <img src="assets/fovelle/file_info.webp" width="1080" height="1376" loading="lazy" fetchpriority="low" decoding="async" alt="File Info panel showing image, camera, and color management metadata" />
             </a>
             <div class="tool-copy">
               <h3>File Info</h3>
@@ -157,7 +159,7 @@
 
           <article class="tool-card">
             <a class="tool-visual tool-visual--settings screenshot-link" href="assets/fovelle/settings.webp" data-screenshot="Settings" aria-label="Enlarge the Settings screenshot">
-              <img src="assets/fovelle/settings.webp" width="1000" height="1374" loading="lazy" decoding="async" alt="Settings window with controls for appearance, image browsing, and file associations" />
+              <img src="assets/fovelle/settings.webp" width="1000" height="1374" loading="lazy" fetchpriority="low" decoding="async" alt="Settings window with controls for appearance, image browsing, and file associations" />
             </a>
             <div class="tool-copy">
               <h3>Settings</h3>

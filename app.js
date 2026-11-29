@@ -13,31 +13,66 @@
     var pendingImage;
     var trigger;
 
+    async function loadImage(image, source) {
+      image.src = source;
+      try {
+        await image.decode();
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
     document.querySelectorAll("[data-screenshot]").forEach(function (link) {
       link.setAttribute("aria-haspopup", "dialog");
       link.addEventListener("click", async function (event) {
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
         event.preventDefault();
-        var image = new Image();
+        var thumbnail = link.querySelector("img");
+        var width = Number(link.dataset.fullWidth || thumbnail.getAttribute("width"));
+        var image = new Image(width);
         pendingImage = image;
         dialog.setAttribute("aria-busy", "true");
-        image.alt = link.querySelector("img").alt;
-        image.src = link.href;
-        try {
-          await image.decode();
-        } catch {
-          if (pendingImage === image) window.location.assign(link.href);
-          return;
+        image.alt = thumbnail.alt;
+        var decoded = await loadImage(image, thumbnail.currentSrc || thumbnail.src);
+        if (!decoded && pendingImage === image && image.src !== link.href) {
+          decoded = await loadImage(image, link.href);
         }
         if (pendingImage !== image) return;
 
         pendingImage = null;
         dialog.removeAttribute("aria-busy");
+        if (!decoded) {
+          window.location.assign(link.href);
+          return;
+        }
         trigger = link;
         dialog.setAttribute("aria-label", link.dataset.screenshot);
         dialog.replaceChildren(image);
         dialog.showModal();
+
+        if (image.src === link.href) return;
+        var fullImage = new Image(width);
+        fullImage.alt = image.alt;
+        fullImage.fetchPriority = "high";
+        var fullView = fullImage;
+        var source;
+        if (link.dataset.fullAvif) {
+          source = document.createElement("source");
+          source.type = "image/avif";
+          source.srcset = link.dataset.fullAvif;
+          fullView = document.createElement("picture");
+          fullView.append(source, fullImage);
+        }
+        var fullDecoded = await loadImage(fullImage, link.href);
+        if (!fullDecoded && source && fullImage.currentSrc !== link.href) {
+          source.remove();
+          fullDecoded = await loadImage(fullImage, link.href);
+        }
+        if (fullDecoded && dialog.open && dialog.firstElementChild === image) {
+          image.replaceWith(fullView);
+        }
       });
     });
 
