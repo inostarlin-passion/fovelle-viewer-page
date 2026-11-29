@@ -1,4 +1,11 @@
 releases:
+  - version: "1.5.2"
+    date: "2026-11-29"
+    changes:
+      - "Fixed overlapping thumbnails in the batch conversion list."
+      - "Adding the same file more than once keeps a single entry. Adding an edited file again refreshes its thumbnail and output preview."
+      - "Fixed the batch conversion save location label so it stays accurate as you add or remove files."
+      - "Fixed image edges being clipped when zooming with only one scrollbar visible. When both scrollbars appear, you can scroll all the way to the right and bottom edges."
   - version: "1.5.1"
     date: "2026-11-29"
     changes:
