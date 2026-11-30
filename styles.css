@@ -451,6 +451,10 @@ h2 em {
   text-decoration: none;
 }
 
+.screenshot-link:focus:not(:focus-visible) {
+  outline: none;
+}
+
 .screenshot-link:focus-visible {
   outline-offset: -4px;
 }
@@ -599,6 +603,10 @@ h2 em {
   background: transparent;
   color: var(--text);
   cursor: zoom-out;
+}
+
+.image-dialog:focus {
+  outline: none;
 }
 
 .image-dialog[open] {
