@@ -3,7 +3,8 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'Fovelle — A quiet place for your images',
-  description: 'A fast, minimal image viewer made for macOS.',
+  description:
+    'Fovelle is a professional macOS image viewer built on qView for fast browsing and precise inspection.',
 };
 
 export default function RootLayout({
