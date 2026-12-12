@@ -1,4 +1,18 @@
 releases:
+  - version: "1.6.0"
+    date: "2026-12-12"
+    changes:
+      - "Improved thumbnail loading and scrolling, with sharper previews for large images and more responsive browsing while previews load."
+      - "Reduced work during zooming and panning, and improved image continuity during fullscreen transitions and focus changes."
+      - "Added support for HEIF and AVIF image sequences, HDR PFM, legacy DDS, and more Kodak RAW images."
+      - "Improved SVG and SVGZ rendering for CSS styles, theme colors, text, and transparent backgrounds."
+      - "Improved adjacent-image preloading, zoom retention, folder navigation, and slideshow playback."
+      - "Fixed scroll gestures crossing panes in side-by-side comparison and reduced repeated layout work during synchronized zooming."
+      - "Fixed conversion of large batch requests, improved background source inspection, and kept conversion workers out of the Dock."
+      - "Fixed opening multiple files from the command line and kept active conversion tasks protected when application settings refresh."
+      - "Improved URL validation, clipboard actions, and localized zoom and file information."
+      - "Removed the 3D scene viewer."
+      - "Delivered the Universal macOS app in a signed and notarized disk image with an Applications shortcut."
   - version: "1.5.2"
     date: "2026-11-29"
     changes:
